@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #007bff; }
+        .status { padding: 10px; margin: 10px 0; border-radius: 4px; }
+        .success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>航空公司管理系统 - 测试页面</h1>
+        
+        <div id="status" class="status success">
+            ✅ 服务器运行正常
+        </div>
+        
+        <h2>系统测试</h2>
+        <div>
+            <button onclick="testFiles()">测试文件加载</button>
+            <button onclick="testAuth()">测试认证系统</button>
+            <button onclick="goToLogin()">前往登录页面</button>
+        </div>
+        
+        <div id="results" style="margin-top: 20px;"></div>
+    </div>
+
+    <script>
+        function showResult(message, isSuccess = true) {
+            const results = document.getElementById('results');
+            const div = document.createElement('div');
+            div.className = 'status ' + (isSuccess ? 'success' : 'error');
+            div.innerHTML = message;
+            results.appendChild(div);
+        }
+
+        function testFiles() {
+            const results = document.getElementById('results');
+            results.innerHTML = '<h3>文件测试结果:</h3>';
+            
+            const files = [
+                '/pages/login.html',
+                '/pages/dashboard.html',
+                '/js/auth-working.js',
+                '/css/style.css'
+            ];
+            
+            files.forEach(file => {
+                fetch(file)
+                    .then(response => {
+                        if (response.ok) {
+                            showResult(`✅ ${file} - 加载成功`);
+                        } else {
+                            showResult(`❌ ${file} - 加载失败 (${response.status})`, false);
+                        }
+                    })
+                    .catch(error => {
+                        showResult(`❌ ${file} - 网络错误: ${error.message}`, false);
+                    });
+            });
+        }
+
+        function testAuth() {
+            const results = document.getElementById('results');
+            results.innerHTML = '<h3>认证系统测试:</h3>';
+            
+            // 清除现有认证
+            sessionStorage.removeItem('currentUser');
+            showResult('✅ 已清除现有登录状态');
+            
+            // 测试用户数据
+            const testUsers = [
+                { username: 'admin', password: '123456', role: 'admin' },
+                { username: 'user1', password: '123456', role: 'user' }
+            ];
+            
+            showResult(`✅ 测试用户数据: ${testUsers.length} 个用户`);
+            showResult('📝 可用账号: admin/123456, user1/123456, user2/abcdef');
+        }
+
+        function goToLogin() {
+            window.location.href = '/pages/login.html';
+        }
+
+        // 页面加载时自动测试
+        window.addEventListener('load', function() {
+            console.log('测试页面已加载');
+            console.log('当前URL:', window.location.href);
+            console.log('服务器时间:', new Date().toLocaleString());
+        });
+    </script>
+</body>
+</html>

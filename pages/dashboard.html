@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>航空公司管理系统 - 仪表板</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div id="main-section" class="section">
+            <header>
+                <h1>航空公司管理系统</h1>
+                <div class="user-info">
+                    <span>欢迎, <span id="current-user"></span> (<span id="current-role"></span>)</span>
+                    <button id="logout-btn">退出登录</button>
+                </div>
+            </header>
+
+            <nav>
+                <ul>
+                    <li><a href="./dashboard.html" class="active">仪表板</a></li>
+                    <li><a href="./flight-management.html">航班管理</a></li>
+                    <li><a href="./boarding-pass.html">登机牌管理</a></li>
+                    <li><a href="./integration-test.html">集成测试</a></li>
+                </ul>
+            </nav>
+
+            <!-- 面包屑导航 -->
+            <div class="breadcrumb">
+                <ul>
+                    <li><a href="./dashboard.html">首页</a></li>
+                    <li class="current">仪表板</li>
+                </ul>
+            </div>
+
+            <main>
+                <div class="dashboard">
+                    <h2>系统仪表板</h2>
+                    <div class="stats">
+                        <div class="stat-card">
+                            <h3>航班总数</h3>
+                            <p id="flight-count">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>登机牌数量</h3>
+                            <p id="boarding-count">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>行李牌数量</h3>
+                            <p id="luggage-count">0</p>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+                        <h3>快捷操作</h3>
+                        <div class="action-buttons">
+                            <button onclick="location.href='./flight-management.html'">管理航班</button>
+                            <button onclick="location.href='./boarding-pass.html'">管理登机牌</button>
+                            <button onclick="location.href='./integration-test.html'">集成测试</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="../js/auth-working.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>航空公司管理系统 - 集成测试</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div id="main-section" class="section">
+            <header>
+                <h1>航空公司管理系统</h1>
+                <div class="user-info">
+                    <span>欢迎, <span id="current-user"></span> (<span id="current-role"></span>)</span>
+                    <button id="logout-btn">退出登录</button>
+                </div>
+            </header>
+
+            <nav>
+                <ul>
+                    <li><a href="./dashboard.html">仪表板</a></li>
+                    <li><a href="./flight-management.html">航班管理</a></li>
+                    <li><a href="./boarding-pass.html">登机牌管理</a></li>
+                    <li><a href="./integration-test.html" class="active">集成测试</a></li>
+                </ul>
+            </nav>
+
+            <!-- 面包屑导航 -->
+            <div class="breadcrumb">
+                <ul>
+                    <li><a href="./dashboard.html">首页</a></li>
+                    <li class="current">集成测试</li>
+                </ul>
+            </div>
+
+            <main>
+                <div id="integration-test" class="module">
+                    <h2>集成测试</h2>
+                    
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="modify-seat">修改座位信息</button>
+                        <button class="tab-btn" data-tab="add-transfer">添加转机信息</button>
+                    </div>
+                    
+                    <div class="tab-content">
+                        <!-- 修改座位信息 -->
+                        <div id="modify-seat" class="tab-pane active">
+                            <h3>修改座位信息</h3>
+                            <form id="modifySeatForm">
+                                <div class="form-group">
+                                    <label for="modify-seat-boarding-id">登机牌编号:</label>
+                                    <input type="text" id="modify-seat-boarding-id" name="boardingId" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="new-seat">新座位号:</label>
+                                    <input type="text" id="new-seat" name="newSeat" required>
+                                </div>
+                                <button type="submit">修改座位信息</button>
+                            </form>
+                            <div id="modify-seat-message" class="message"></div>
+                        </div>
+                        
+                        <!-- 添加转机信息 -->
+                        <div id="add-transfer" class="tab-pane">
+                            <h3>添加转机信息</h3>
+                            <form id="addTransferInfoForm">
+                                <div class="form-group">
+                                    <label for="transfer-luggage-id">行李牌编号:</label>
+                                    <input type="text" id="transfer-luggage-id" name="luggageId" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="transfer-flight">转机航班号:</label>
+                                    <input type="text" id="transfer-flight" name="transferFlight" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="transfer-time">转机时间:</label>
+                                    <input type="time" id="transfer-time" name="transferTime" required>
+                                </div>
+                                <button type="submit">添加转机信息</button>
+                            </form>
+                            <div id="add-transfer-message" class="message"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="../js/auth-working.js"></script>
+    <script src="../js/integration-test.js"></script>
+</body>
+</html>

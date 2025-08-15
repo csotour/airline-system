@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>航空公司管理系统 - 登录</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div id="login-section" class="section">
+            <h1>航空公司管理系统</h1>
+            <div class="login-form">
+                <h2>用户登录</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">用户名:</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">密码:</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <button type="submit">登录</button>
+                </form>
+                <div class="login-info">
+                    <h3>登录账号信息：</h3>
+                    <ul>
+                        <li><strong>admin</strong> / 123456 (管理员用户)</li>
+                        <li><strong>user1</strong> / 123456 (普通用户)</li>
+                        <li><strong>user2</strong> / abcdef (普通用户)</li>
+                    </ul>
+                </div>
+                <div id="login-message" class="message"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/auth-working.js"></script>
+</body>
+
+</html>

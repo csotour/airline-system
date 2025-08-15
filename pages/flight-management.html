@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>航空公司管理系统 - 航班管理</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div id="main-section" class="section">
+            <header>
+                <h1>航空公司管理系统</h1>
+                <div class="user-info">
+                    <span>欢迎, <span id="current-user"></span> (<span id="current-role"></span>)</span>
+                    <button id="logout-btn">退出登录</button>
+                </div>
+            </header>
+
+            <nav>
+                <ul>
+                    <li><a href="./dashboard.html">仪表板</a></li>
+                    <li><a href="./flight-management.html" class="active">航班管理</a></li>
+                    <li><a href="./boarding-pass.html">登机牌管理</a></li>
+                    <li><a href="./integration-test.html">集成测试</a></li>
+                </ul>
+            </nav>
+
+            <!-- 面包屑导航 -->
+            <div class="breadcrumb">
+                <ul>
+                    <li><a href="./dashboard.html">首页</a></li>
+                    <li class="current">航班管理</li>
+                </ul>
+            </div>
+
+            <main>
+                <div id="flight-management" class="module">
+                    <h2>航班管理</h2>
+                    
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="add-domestic">添加国内航班</button>
+                        <button class="tab-btn" data-tab="add-international">添加国际航班</button>
+                        <button class="tab-btn" data-tab="modify-date">修改航班日期</button>
+                        <button class="tab-btn" data-tab="flight-list">航班列表</button>
+                    </div>
+                    
+                    <div class="tab-content">
+                        <!-- 添加国内航班 -->
+                        <div id="add-domestic" class="tab-pane active">
+                            <h3>添加国内航班</h3>
+                            <form id="domesticFlightForm">
+                                <div class="form-group">
+                                    <label for="domestic-flight-number">航班号:</label>
+                                    <input type="text" id="domestic-flight-number" name="flightNumber" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="domestic-departure">出发城市:</label>
+                                    <input type="text" id="domestic-departure" name="departure" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="domestic-arrival">到达城市:</label>
+                                    <input type="text" id="domestic-arrival" name="arrival" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="domestic-date">日期:</label>
+                                    <input type="date" id="domestic-date" name="date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="domestic-time">时间:</label>
+                                    <input type="time" id="domestic-time" name="time" required>
+                                </div>
+                                <button type="submit">添加国内航班</button>
+                            </form>
+                            <div id="domestic-message" class="message"></div>
+                        </div>
+                        
+                        <!-- 添加国际航班 -->
+                        <div id="add-international" class="tab-pane">
+                            <h3>添加国际航班</h3>
+                            <form id="internationalFlightForm">
+                                <div class="form-group">
+                                    <label for="international-flight-number">航班号:</label>
+                                    <input type="text" id="international-flight-number" name="flightNumber" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="international-departure">出发城市:</label>
+                                    <input type="text" id="international-departure" name="departure" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="international-arrival">到达城市:</label>
+                                    <input type="text" id="international-arrival" name="arrival" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="international-date">日期:</label>
+                                    <input type="date" id="international-date" name="date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="international-time">时间:</label>
+                                    <input type="time" id="international-time" name="time" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="international-country">国家:</label>
+                                    <input type="text" id="international-country" name="country" required>
+                                </div>
+                                <button type="submit">添加国际航班</button>
+                            </form>
+                            <div id="international-message" class="message"></div>
+                        </div>
+                        
+                        <!-- 修改航班日期 -->
+                        <div id="modify-date" class="tab-pane">
+                            <h3>修改航班日期</h3>
+                            <form id="modifyFlightDateForm">
+                                <div class="form-group">
+                                    <label for="modify-flight-number">航班号:</label>
+                                    <input type="text" id="modify-flight-number" name="flightNumber" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="new-date">新日期:</label>
+                                    <input type="date" id="new-date" name="newDate" required>
+                                </div>
+                                <button type="submit">修改航班日期</button>
+                            </form>
+                            <div id="modify-date-message" class="message"></div>
+                        </div>
+                        
+                        <!-- 航班列表 -->
+                        <div id="flight-list" class="tab-pane">
+                            <h3>航班列表</h3>
+                            <table id="flights-table">
+                                <thead>
+                                    <tr>
+                                        <th>航班号</th>
+                                        <th>出发城市</th>
+                                        <th>到达城市</th>
+                                        <th>日期</th>
+                                        <th>时间</th>
+                                        <th>类型</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- 航班数据将通过JavaScript动态添加 -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/flight-management.js"></script>
+</body>
+</html>

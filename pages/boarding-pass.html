@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>航空公司管理系统 - 登机牌管理</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div id="main-section" class="section">
+            <header>
+                <h1>航空公司管理系统</h1>
+                <div class="user-info">
+                    <span>欢迎, <span id="current-user"></span> (<span id="current-role"></span>)</span>
+                    <button id="logout-btn">退出登录</button>
+                </div>
+            </header>
+
+            <nav>
+                <ul>
+                    <li><a href="./dashboard.html">仪表板</a></li>
+                    <li><a href="./flight-management.html">航班管理</a></li>
+                    <li><a href="./boarding-pass.html" class="active">登机牌管理</a></li>
+                    <li><a href="./integration-test.html">集成测试</a></li>
+                </ul>
+            </nav>
+
+            <!-- 面包屑导航 -->
+            <div class="breadcrumb">
+                <ul>
+                    <li><a href="./dashboard.html">首页</a></li>
+                    <li class="current">登机牌管理</li>
+                </ul>
+            </div>
+
+            <main>
+                <div id="boarding-pass" class="module">
+                    <h2>登机牌管理</h2>
+                    
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="apply-boarding">申请登机牌</button>
+                        <button class="tab-btn" data-tab="cancel-boarding">取消登机牌</button>
+                        <button class="tab-btn" data-tab="apply-luggage">申请行李牌</button>
+                        <button class="tab-btn" data-tab="transfer-query">转机查询</button>
+                    </div>
+                    
+                    <div class="tab-content">
+                        <!-- 申请登机牌 -->
+                        <div id="apply-boarding" class="tab-pane active">
+                            <h3>申请登机牌</h3>
+                            <form id="applyBoardingPassForm">
+                                <div class="form-group">
+                                    <label for="boarding-passenger">乘客姓名:</label>
+                                    <input type="text" id="boarding-passenger" name="passenger" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="boarding-flight">航班号:</label>
+                                    <input type="text" id="boarding-flight" name="flight" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="boarding-seat">座位号:</label>
+                                    <input type="text" id="boarding-seat" name="seat" required>
+                                </div>
+                                <button type="submit">申请登机牌</button>
+                            </form>
+                            <div id="apply-boarding-message" class="message"></div>
+                        </div>
+                        
+                        <!-- 取消登机牌 -->
+                        <div id="cancel-boarding" class="tab-pane">
+                            <h3>取消登机牌</h3>
+                            <form id="cancelBoardingPassForm">
+                                <div class="form-group">
+                                    <label for="cancel-boarding-id">登机牌编号:</label>
+                                    <input type="text" id="cancel-boarding-id" name="boardingId" required>
+                                </div>
+                                <button type="submit">取消登机牌</button>
+                            </form>
+                            <div id="cancel-boarding-message" class="message"></div>
+                        </div>
+                        
+                        <!-- 申请行李牌 -->
+                        <div id="apply-luggage" class="tab-pane">
+                            <h3>申请行李牌</h3>
+                            <form id="applyLuggageTagForm">
+                                <div class="form-group">
+                                    <label for="luggage-passenger">乘客姓名:</label>
+                                    <input type="text" id="luggage-passenger" name="passenger" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="luggage-weight">行李重量(kg):</label>
+                                    <input type="number" id="luggage-weight" name="weight" required>
+                                </div>
+                                <button type="submit">申请行李牌</button>
+                            </form>
+                            <div id="apply-luggage-message" class="message"></div>
+                        </div>
+                        
+                        <!-- 转机查询 -->
+                        <div id="transfer-query" class="tab-pane">
+                            <h3>转机查询</h3>
+                            <form id="transferQueryForm">
+                                <div class="form-group">
+                                    <label for="transfer-passenger">乘客姓名:</label>
+                                    <input type="text" id="transfer-passenger" name="passenger" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="transfer-origin">出发地:</label>
+                                    <input type="text" id="transfer-origin" name="origin" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="transfer-destination">目的地:</label>
+                                    <input type="text" id="transfer-destination" name="destination" required>
+                                </div>
+                                <button type="submit">查询转机信息</button>
+                            </form>
+                            <div id="transfer-query-result" class="result"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/boarding-pass.js"></script>
+</body>
+</html>
