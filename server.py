@@ -47,10 +47,13 @@ class CustomHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
         self.send_header('Access-Control-Allow-Origin', '*')
         self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
         self.send_header('Access-Control-Allow-Headers', 'Content-Type')
-        # 禁用缓存，确保开发时能看到最新内容
-        self.send_header('Cache-Control', 'no-cache, no-store, must-revalidate')
+        # 强制禁用缓存，确保开发时能看到最新内容
+        self.send_header('Cache-Control', 'no-cache, no-store, must-revalidate, max-age=0')
         self.send_header('Pragma', 'no-cache')
-        self.send_header('Expires', '0')
+        self.send_header('Expires', 'Thu, 01 Jan 1970 00:00:00 GMT')
+        # 添加ETag防止缓存
+        import time
+        self.send_header('ETag', f'"{int(time.time())}"')
         super().end_headers()
     
     def log_message(self, format, *args):
